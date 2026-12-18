@@ -725,7 +725,14 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
 @media (max-width:899px){
  header .mn{gap:6px}
 }
+.gfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding-block:18px 30px}
+.gfs .im{position:relative;background:#f5f5f3;border-radius:12px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.gfs img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}.gs{z-index:1}#wnMy b{color:var(--ink)}
+.gs{position:absolute;left:8px;top:8px;background:#fff;font-size:12.5px;font-weight:700;border-radius:6px;padding:4px 9px}.gs.w{inset:0;display:grid;place-items:center;background:rgba(17,17,17,.6);color:#fff;font-size:17px;border-radius:0}
+.gfs b{display:block;font-size:15px;line-height:1.35;margin-top:10px}.gfs strong{display:block;font-size:17px;font-weight:800;margin-top:3px}.gfs s,.itp s{font-size:.8em;font-weight:500;color:#757575;margin-left:3px}
+.gfs em{display:block;font-style:normal;font-size:13px;font-weight:600;color:#c2372b;margin-top:4px}.gfs em i{font-style:normal;font-variant-numeric:tabular-nums}.gfs a>span{font-size:13px;color:#6d6d6d}
+#gd .buy{grid-template-columns:1fr}#wnT{margin-bottom:14px}#wnMy{min-height:240px;padding-bottom:30px}#v-winners .wins{border-top:0}
 @media (min-width:900px){
+ .gfs{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px;padding-top:24px}#app .mm{grid-template-columns:repeat(6,minmax(0,1fr))}
  html{scroll-padding-top:190px}
  .app{padding-bottom:0}
  .app .w,.app .hero .w{max-width:1248px;padding-inline:24px}
@@ -813,6 +820,8 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
       <button data-v="list">오리파</button>
       <button data-v="detail">오리파 상세</button>
       <button data-v="packs">오리지널팩</button>
+      <button data-v="gift">경품</button>
+      <button data-v="gd">경품 상세</button>
       <button data-v="prizes">카드로 찾기</button>
       <button data-v="prize">카드 정보</button>
       <button data-v="live">라이브</button>
@@ -859,7 +868,7 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
     </div>
     <div class="bk"><button id="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="bkT"></b></div>
   </div>
-  <nav id="cat" aria-label="오리파 메뉴"><a href="#" data-v="home">오리파</a><a href="#" data-v="packs">오리지널팩</a><a href="#" data-v="play">게임</a><a href="#" data-v="live">라이브</a><a href="#" data-v="events">이벤트</a><a href="#" data-v="winners">당첨 이력</a></nav>
+  <nav id="cat" aria-label="오리파 메뉴"><a href="#" data-v="home">오리파</a><a href="#" data-v="packs">오리지널팩</a><a href="#" data-v="gift">경품</a><a href="#" data-v="live">라이브</a><a href="#" data-v="play">게임</a><a href="#" data-v="events">이벤트</a></nav>
   <div class="fst" id="first"><button id="fsO"><b>팩토가 처음이세요?</b><span>1,000원 쿠폰 받기</span></button><button id="fsX" aria-label="처음 안내 닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </header>
 
@@ -920,7 +929,7 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
 
   <section class="w" style="padding-top:0">
     <div class="sh"><div><h2>공지사항</h2></div></div>
-    <ul class="nws"><li><a href="#" data-v="live">라이브는 월·수·금 저녁 8시에 열려요</a></li><li><a href="#" data-v="nightly">매일 밤 10시 추첨 안내</a></li><li><a href="#" data-v="winners">당첨 이력은 이렇게 공개해요</a></li></ul>
+    <ul class="nws"><li><a href="#" data-v="live">라이브는 월·수·금 저녁 8시에 열려요</a></li><li><a href="#" data-v="nightly">매일 밤 10시 추첨 안내</a></li><li><a href="#" data-v="winners" data-w="all">당첨 이력은 이렇게 공개해요</a></li></ul>
   </section>
 </div>
 
@@ -1002,6 +1011,10 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
   <div class="tabs" id="pkTabs"><button class="on" data-g="포켓몬">포켓몬</button><button data-g="원피스">원피스</button></div>
   <div class="pk" id="pkList"></div></div></div>
 
+<div class="view" id="v-gift"><div class="w">
+  <div class="gfs" id="gfL"></div><p class="note" style="padding-bottom:30px">한 사람이 경품마다 한 번씩 무료로 응모할 수 있어요. 상품과 응모 인원은 시안용 예시예요.</p></div></div>
+<div class="view" id="v-gd"><div class="w" id="gd"></div></div>
+
 <div class="view" id="v-prizes"><div class="w">
   <div class="tabs" id="pzTabs"><button class="on" data-g="all">전체</button><button data-g="pk">포켓몬</button><button data-g="op">원피스</button></div>
   <div class="pg" id="pzList"></div></div></div>
@@ -1038,10 +1051,12 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
   <section><div class="sh"><div><h2>지난 추첨 결과</h2></div></div><ul class="nr" id="nrs"></ul></section>
   <section style="padding-top:0"><div class="sh"><div><h2>유의사항</h2></div></div><ul class="rules"><li>밤 9시 50분부터 10시까지 참여하고, 10시 5분에 발표해요.</li><li>본인인증을 마친 회원만 하루 한 번 참여할 수 있어요.</li><li>참여한 사람 중에서 무작위로 10명을 뽑아요. 10명보다 적으면 모두 받아요.</li><li>받은 쿠폰은 1만원 이상 살 때 쓸 수 있고, 현금으로 바꿀 수 없어요.</li></ul></section></div></div>
 
-<div class="view" id="v-winners"><div class="w ph"><h1>당첨 이력</h1><p>끝난 오리파의 결과를 모두 공개해요</p>
+<div class="view" id="v-winners"><div class="w ph">
+  <div class="tabs" id="wnT"><button class="on" data-g="my">내 당첨</button><button data-g="gift">경품 응모</button><button data-g="all">전체 공개</button></div>
+  <div id="wnMy"></div><div id="wnAll" hidden>
   <div class="wst"><div><b id="wsA"></b>결과를 공개한 오리파</div><div><b id="wsB"></b>지금 판매 중</div></div>
   <div class="chips" id="wnC"><button class="on" data-g="all">전체</button><button data-g="pk">포켓몬</button><button data-g="op">원피스</button></div>
-  <div id="wnL"></div><p class="note" style="padding-bottom:30px">당첨자와 날짜는 시안용 예시예요.</p></div></div>
+  <div id="wnL"></div><p class="note" style="padding-bottom:30px">당첨자와 날짜는 시안용 예시예요.</p></div></div></div>
 
 <div class="view" id="v-signup"><div class="w su"><h1>회원가입</h1>
   <div class="frm"><label>추천인·제휴 코드 (선택)</label><div class="cdr"><input id="jc" aria-label="추천인·제휴 코드" placeholder="코드가 있으면 적어 주세요" autocomplete="off" maxlength="14"><button class="btn k" id="jcB">확인</button></div><p class="cok" id="jcM" role="status" hidden></p></div>
@@ -1177,7 +1192,7 @@ const rate=(x,now)=>{const sum=x.tiers.reduce((a,t,j)=>a+(VP[x.id]?VP[x.id][j]*(
 const has1=(x,k,top)=>x.tiers.some((t,j)=>(!top||!j)&&t[1].includes(k)&&tierList(x,t)[t[1].indexOf(k)][2]>0);
 
 // 손님 설정 (이 브라우저에만 저장)
-const cfg={bg:true,skip:false,nLive:true,nNew:true,nShip:true,nWish:true,nDraw:false,nAd:false,pay:'신용카드',limit:'30만원',wish:['o4','o6'],nick:'',addr:'서울 서초구 사평대로 00'};
+const cfg={bg:true,skip:false,nLive:true,nNew:true,nShip:true,nWish:true,nDraw:false,nAd:false,pay:'신용카드',limit:'30만원',wish:['o4','o6'],gift:[],nick:'',addr:'서울 서초구 사평대로 00'};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('pakto-set')||'{}'))}catch{}
 const keep=()=>{try{localStorage.setItem('pakto-set',JSON.stringify(cfg))}catch{}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1388,12 +1403,13 @@ function openDetail(id,stay,n0){const x=byId(id);cur=id;const h=C[x.hero];const 
 
 const done=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16];
 $('#cal').innerHTML=Array.from({length:21},(_,i)=>{const d=i+1;const c=d===17?'td':done.includes(d)?'ok':'';const b=[10,20].includes(d)?' bo':'';return `<div class="${c}${b}">${d===17?'오늘':d}</div>`}).join('');
+const MW=[['darksr','2등','메가 리자몽 X 노리기','12월 16일','보관함'],['sana','3등','메가 팬텀 · 둘 중 하나','12월 14일','보관함'],['hancock','3등','록스 D. 지벡 SEC','12월 12일','보관함']];
 const empty=t=>`<div class="empty">${t}<br><button class="btn k" data-v="list">오리파 보러 가기</button></div>`;
 function mine(){$('#evtV').textContent=won(evt);$('#ptsV').textContent=cps.length+'장';
  {const g=168000+evt-34990;$('#goldV').textContent=won(Math.max(0,300000-g));$('#goldB').style.width=Math.min(100,g/3000)+'%'}
  $('#ladder').innerHTML=lad.map(([a,v,m],i)=>{const p=Math.min(100,evt/a*100),ok=got.has(i);return `<div class="${ok?'dn':''}"><span>${won(a/10000)}만원</span><div class="bar"><i style="width:${p}%;background:${ok?'var(--ink)':'var(--red)'}"></i></div><b>${won(v)}원 쿠폰${ok?' 받음':''}</b></div>`}).join('');
  const c=a=>orders.filter(o=>o.st===a).length;
- $('#mm').innerHTML=[['orders','구매 내역',orders.length],['wish','찜',cfg.wish.length],['coupon','쿠폰',cps.length]].map(a=>`<a href="#" data-v="${a[0]}"><b>${a[2]}</b>${a[1]}</a>`).join('');
+ $('#mm').innerHTML=[['orders','구매 내역',orders.length],['winners','당첨 이력',MW.length],['winners" data-w="gift','경품 응모',cfg.gift.length],['wish','찜',cfg.wish.length],['coupon','쿠폰',cps.length],['benefit','연속 출석',$('#cal .td.ok')?12:11]].map(a=>`<a href="#" data-v="${a[0]}"><b>${a[2]}</b>${a[1]}</a>`).join('');
  $('#shipV').innerHTML=[['결제 완료',c('개봉 전')],['포장 중',0],['배송 중',c('배송 중')],['도착',c('배송 완료')]].map(a=>`<div><b>${a[1]}</b>${a[0]}</div>`).join('');
  $('#odL').innerHTML=orders.map(o=>{const x=byId(o.id);return `<li><img src="${img(x.hero)}" alt=""><button class="go" data-od="${o.no}"><b>${x.t}</b><span>${o.d} · ${o.n}회 · ${won(o.pay)}원</span><br><span class="st">${o.st}</span></button></li>`}).join('');
  $('#wsL').innerHTML=cfg.wish.map(byId).filter(Boolean).map(x=>`<li><img src="${img(x.hero)}" alt=""><a href="#" data-det="${x.id}"><b>${x.t}</b><span>${won(x.p)}원 · 남은 수 ${won(x.tot-x.open)} · 1등 ${x.lf[0]}장 남음</span></a><button class="btn s o" data-wish="${x.id}" aria-pressed="true">찜 빼기</button></li>`).join('')||empty('찜한 오리파가 없어요.');
@@ -1458,6 +1474,28 @@ function winners(g){const a=WR.filter(x=>g==='all'||x.g===g),b=items.filter(x=>g
  $('#wnL').innerHTML=a.map(x=>`<article class="wr"><div class="hd"><div><h3>${x.t}</h3><span>${x.d} 완판 · 총 ${won(x.tot)}장</span></div></div><ul class="wins">${x.w.map(w=>`<li><img src="${img(w[1])}" alt=""><span><b>${w[0]}</b><br><span>${C[w[1]][1]} ${C[w[1]][2]}</span></span><span>${w[2]}님</span></li>`).join('')}</ul><details><summary>나머지 결과 보기</summary><ul>${x.rest.map(q=>`<li><span>${q[0]}</span><b>${q[1]}</b></li>`).join('')}</ul></details></article>`).join('')
  +`<div class="sh" style="margin-top:28px"><div><h2>판매 중</h2><p>누르면 개봉 기록을 볼 수 있어요</p></div></div>`+b.map(x=>`<article class="wr" data-log="${x.id}" style="cursor:pointer"><div class="hd"><div><h3><a href="#">${x.t}</a></h3><span>남은 수 ${won(x.tot-x.open)} / ${won(x.tot)}</span></div><span class="tag">판매 중</span></div></article>`).join('')}
 winners('all');tabs('#wnC',winners);
+
+// 경품: 무료로 응모하고 한 명이 받아요
+const nextAt=(dow,h)=>{const d=new Date();d.setHours(h,0,0,0);do d.setDate(d.getDate()+1);while(d.getDay()!==dow);return d};
+const GF=[{id:'g1',k:'box151',n:1284,end:nextAt(0,22)},{id:'g2',k:'pika',n:932,end:nextAt(3,22)},{id:'g3',k:'rizaX',n:0,start:nextAt(1,20)}];
+const gday=d=>`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일 ${d.getHours()>12?'밤':''} ${d.getHours()%12||12}시`.replace('밤 8시','저녁 8시'),gin=g=>cfg.gift.includes(g.id);
+const gleft=d=>{let s=Math.max(0,(d-Date.now())/1000|0);const z=n=>String(n).padStart(2,'0');return `${s>=86400?(s/86400|0)+'일 ':''}${z(s%86400/3600|0)}:${z(s%3600/60|0)}:${z(s%60)}`};
+let gcur='g1';
+function gifts(){$('#gfL').innerHTML=GF.map(g=>`<a href="#" data-gf="${g.id}"><div class="im"><img src="${img(g.k)}" alt=""><span class="gs${g.start?' w':''}">${g.start?'오픈 예정':gin(g)?'응모 완료':'응모 중'}</span></div><b>${full1(g.k)}</b><strong>무료 <s>${won(VAL[g.k])}원</s></strong>${g.start?`<em>${gday(g.start)} 시작</em>`:`<em>남은 시간 <i data-gt="${g.id}">${gleft(g.end)}</i></em>`}<span>1명 당첨</span></a>`).join('')}
+function openGift(id,stay){gcur=id;const g=GF.find(a=>a.id===id),on=gin(g);
+ $('#gd').innerHTML=`<div class="itd"><div class="stg"><img src="${img(g.k)}" alt="${full1(g.k)}"><button data-zoom="${g.k}" aria-label="크게 보기">${ic.eye}</button></div>
+ <div><p class="note" style="margin-top:18px">${g.start?'오픈 예정':'응모 중'}</p><div class="pzh" style="margin-top:2px"><h1>${full1(g.k)}</h1></div><p class="itp">무료 <s>${won(VAL[g.k])}원</s></p>
+ <dl class="spec">${g.start?`<dt>응모 시작</dt><dd>${gday(g.start)}</dd>`:`<dt>남은 시간</dt><dd><b data-gt="${id}" style="color:var(--red)">${gleft(g.end)}</b></dd><dt>응모 마감</dt><dd>${gday(g.end)}</dd><dt>응모 인원</dt><dd>${won(g.n+(on?1:0))}명</dd>`}<dt>당첨 인원</dt><dd>1명</dd><dt>응모 횟수</dt><dd>한 사람당 한 번</dd><dt>당첨 발표</dt><dd>마감 뒤 알림과 MY에서 확인</dd></dl>
+ <div class="buy"><button class="btn ${on||g.start?'o':'r'}" data-ge="${id}" ${on&&!g.start?'disabled':''}>${g.start?(on?'알림 신청 완료':'시작할 때 알림 받기'):on?'응모 완료':'무료로 응모하기'}</button></div></div></div><div style="height:30px"></div>`;
+ if(!stay)show('gd')}
+function enter(id){const g=GF.find(a=>a.id===id);if(g.start)return toast('시작할 때 알려 드릴게요');if(gin(g))return;if(!adult)return openAge(()=>{dr.close();enter(id)});cfg.gift=[...cfg.gift,id];keep();gifts();openGift(id,true);mine();wnMy();toast('응모했어요. 결과는 MY에서 볼 수 있어요')}
+setInterval(()=>document.querySelectorAll('[data-gt]').forEach(e=>e.textContent=gleft(GF.find(g=>g.id===e.dataset.gt).end)),1000);
+// MY의 당첨 이력: 내 당첨, 경품 응모, 전체 공개
+let wnG='my';
+function wnMy(){const a=wnG==='gift'?GF.filter(gin).map(g=>`<li><img src="${img(g.k)}" alt=""><span><b>${full1(g.k)}</b><br><span>${gday(g.end)} 발표</span></span><span>발표 전</span></li>`):MW.map(w=>`<li><img src="${img(w[0])}" alt=""><span><b>${w[1]} ${full1(w[0])}</b><br><span>${w[2]} · ${w[3]}</span></span><span>${w[4]}</span></li>`);
+ $('#wnMy').innerHTML=a.length?`<ul class="wins">${a.join('')}</ul>`:`<div class="empty">응모한 경품이 없어요.<br><button class="btn k" data-v="gift">경품 보러 가기</button></div>`}
+function wnTab(g){wnG=g;document.querySelectorAll('#wnT button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));$('#wnAll').hidden=g!=='all';$('#wnMy').hidden=g==='all';if(g!=='all')wnMy()}
+tabs('#wnT',wnTab);gifts();openGift('g1',true);wnTab('my');
 
 // 개봉 기록(예시): 등급·카드별로 나간 장수와 정확히 맞게 번호를 나눠요
 const NK=['카드***','별이**','고스**','루피**','모아***','피카**','바다**','라이***','원피**','초코***','구름**','하늘**','포켓***'],LG={};
@@ -1596,17 +1634,17 @@ function bgfx(){const on=cfg.bg&&!calm;document.body.classList.toggle('nobg',!cf
  (function draw(){g.clearRect(0,0,c.width,c.height);for(const p of ps){p.y-=p.v;p.d+=.002;p.x+=Math.sin(p.d)*.00004;if(p.y<-.02){p.y=1.02;p.x=Math.random()}g.fillStyle=`rgba(255,${170+p.a*90|0},110,${p.a})`;g.beginPath();g.arc(p.x*c.width,p.y*c.height,p.r,0,7);g.fill()}raf=requestAnimationFrame(draw)})()}
 document.addEventListener('visibilitychange',bgfx);bgfx();
 
-const TT=['events','orders','wish','coupon','noti','set','prizes','packs','log'],NAR=['my','orders','wish','coupon','noti','set','signup','play','partner','benefit','nightly','log','search','codes'];
-const SUB={item:'상품 상세',log:'개봉 기록',reviews:'후기',play:'게임 오리파',events:'이벤트',nightly:'밤 10시 추첨',benefit:'출석·혜택',signup:'회원가입',partner:'PAKTO',codes:'운영자',orders:'구매 내역',wish:'찜한 오리파',coupon:'쿠폰함',detail:'카드 상세',prizes:'갖고 싶은 카드로 찾기',prize:'카드 정보',search:'검색',noti:'알림',set:'설정'};let hist=[];
+const TT=['events','orders','wish','coupon','noti','set','prizes','packs','log','gift','winners'],NAR=['my','winners','orders','wish','coupon','noti','set','signup','play','partner','benefit','nightly','log','search','codes'];
+const SUB={item:'상품 상세',gd:'경품 상세',winners:'당첨 이력',log:'개봉 기록',reviews:'후기',play:'게임 오리파',events:'이벤트',nightly:'밤 10시 추첨',benefit:'출석·혜택',signup:'회원가입',partner:'PAKTO',codes:'운영자',orders:'구매 내역',wish:'찜한 오리파',coupon:'쿠폰함',detail:'카드 상세',prizes:'갖고 싶은 카드로 찾기',prize:'카드 정보',search:'검색',noti:'알림',set:'설정'};let hist=[];
 function show(v,back){const was=document.querySelector('.view.on')?.id.slice(2);if(!back&&was&&was!==v)hist.push(was);
- $('#app').classList.toggle('sub',v in SUB);$('#bkT').textContent=SUB[v]||'';$('#app').classList.toggle('nar',NAR.includes(v));$('#pcT').textContent=TT.includes(v)?SUB[v]||'오리지널팩':'';
- const ct={list:'home',detail:'home',prizes:'home',prize:'home',reviews:'home',log:'winners',nightly:'events',benefit:'events',partner:'events'}[v]??v;document.querySelectorAll('#cat a').forEach(a=>a.classList.toggle('on',a.dataset.v===ct));if(v==='play')play();if(v==='nightly'){nLast='';nightly()}if(v==='noti')$('#bell').classList.remove('new');if(dr.open)dr.close();
+ $('#app').classList.toggle('sub',v in SUB);$('#bkT').textContent=SUB[v]||'';$('#app').classList.toggle('nar',NAR.includes(v));$('#pcT').textContent=TT.includes(v)?SUB[v]||(v==='gift'?'경품':'오리지널팩'):'';
+ const ct={list:'home',detail:'home',prizes:'home',prize:'home',reviews:'home',log:'home',gd:'gift',nightly:'events',benefit:'events',partner:'events'}[v]??v;document.querySelectorAll('#cat a').forEach(a=>a.classList.toggle('on',a.dataset.v===ct));if(v==='play')play();if(v==='nightly'){nLast='';nightly()}if(v==='noti')$('#bell').classList.remove('new');if(dr.open)dr.close();
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('#rvnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- const nav=['shop','item'].includes(v)?'shop':['my','orders','wish','coupon','set','noti','signup','search','codes'].includes(v)?'my':'home';$('#app').classList.toggle('nocat',nav!=='home');
+ const nav=['shop','item'].includes(v)?'shop':['my','winners','orders','wish','coupon','set','noti','signup','search','codes'].includes(v)?'my':'home';$('#app').classList.toggle('nocat',nav!=='home');
  {const n=$('#rvnav'),b=n.querySelector('.on');if(b)n.scrollTo({left:b.offsetLeft-n.offsetLeft-80})}
  document.querySelectorAll('#gnb a,#top1 a').forEach(a=>a.classList.toggle('on',a.dataset.v===nav));
- $('#app').classList.toggle('buying',['detail','item'].includes(v));$('#app').classList.toggle('nolv',['live','play','nightly','signup','partner','codes','log'].includes(v));
+ $('#app').classList.toggle('buying',['detail','item','gd'].includes(v));$('#app').classList.toggle('nolv',['live','play','nightly','signup','partner','codes','log'].includes(v));
  scrollTo(0,0)}
 $('#fsX').onclick=()=>$('#first').hidden=true;
 $('#fsO').onclick=()=>{dr.innerHTML=`${xb}<h3 id="drT">팩토가 처음이세요?</h3><p>가입하면 1,000원 쿠폰과 게임 무료 체험 3번을 드려요</p><ol class="stp"><li><i>1</i>갖고 싶은 카드 고르기</li><li><i>2</i>결제하고 바로 열기</li><li><i>3</i>모아서 배송받기</li></ol><div class="ac"><button class="btn r" data-v="signup">가입하기</button><button class="btn o" data-v="play">게임 둘러보기</button></div><p class="note">쿠폰은 1만원 이상 살 때 쓸 수 있어요 · 19세 이상만</p>`;dr.showModal()};
@@ -1619,6 +1657,9 @@ document.addEventListener('click',e=>{
  if(a=q('[data-hl]'))return openHl(a.dataset.hl);
  if(a=q('[data-c]')){e.preventDefault();setFilter('all',a.dataset.c);return show('list')}
  if(a=q('[data-buy]'))return openDetail(a.dataset.buy,0,a.dataset.n);
+ if(a=q('[data-ge]'))return enter(a.dataset.ge);
+ if(a=q('[data-gf]')){e.preventDefault();return openGift(a.dataset.gf)}
+ if(a=q('[data-v="winners"]'))wnTab(a.dataset.w||'my');
  if(a=q('[data-itb]'))return buyItem(a.dataset.itb);
  if(a=q('[data-it]')){e.preventDefault();return openItem(a.dataset.it)}
  if(a=q('[data-pz]')){e.preventDefault();return openPrize(a.dataset.pz,a.dataset.o)}
