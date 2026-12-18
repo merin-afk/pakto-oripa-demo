@@ -545,6 +545,7 @@ button.row::after{content:"";width:8px;height:8px;border:solid #999;border-width
 /* 분류 줄, 이벤트 배너 */
 #cat{overflow-x:auto;scrollbar-width:none;gap:20px}#cat a{flex:none}
 .evs{display:grid;grid-auto-flow:column;grid-auto-columns:92%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.evs.evm{scroll-snap-type:none}
 .evl{display:grid;gap:12px}
 .ev{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;height:176px;padding:16px 0 0 18px;border-radius:14px;overflow:hidden;color:#fff;scroll-snap-align:start;background:var(--b)}
 .ev small{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--s,#fff);font-variant-numeric:tabular-nums}
@@ -761,7 +762,7 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}
  #hGrid .pc:nth-child(n+7){display:block}
  .evs,.evl{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;gap:16px;overflow:visible}
- #evH .ev:nth-child(n+7){display:none}
+ .evs.evm{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 32px)/3);overflow-x:auto}
  .clips{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;gap:16px;overflow:visible}
  .clips video{aspect-ratio:4/5}
  .rvs,.rvl{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;gap:16px;overflow:visible}
@@ -878,24 +879,24 @@ body{background:#fafafa}body:not(:has(#v-home.on)) .bgfx{display:none}
   <div class="hero"><div class="w top" id="top"></div></div>
   <div class="tick" id="tick"></div>
 
-  <section class="w" id="hList">
+  <section class="w">
+    <div class="sh"><div><h2>이벤트</h2></div><a href="#" data-v="events">더 보기</a></div>
+    <div class="evs evm" id="evH"></div>
+  </section>
+
+  <section class="w" style="padding-top:0" id="hList">
     <div class="ctl" style="margin:0 0 18px"><div class="tabs" id="hTabs"><button class="on" data-g="all">전체</button><button data-g="pk">포켓몬</button><button data-g="op">원피스</button><button data-g="pr">프리미엄</button></div><a href="#" data-v="list">전체 보기</a></div>
     <div class="grid" id="hGrid"></div>
   </section>
 
   <section class="w" style="padding-top:0">
-    <div class="sh"><div><h2>이벤트</h2></div><a href="#" data-v="events">더 보기</a></div>
-    <div class="evs" id="evH"></div>
+    <div class="sh"><div><h2>게임 오리파</h2></div><a href="#" data-v="play">더 보기</a></div>
+    <div class="evs" id="gmH"></div>
   </section>
 
   <section class="w" style="padding-top:0">
     <div class="sh"><div><h2>라이브 하이라이트</h2></div><a href="#" data-v="live">더 보기</a></div>
     <div class="clips" id="hClips"></div>
-  </section>
-
-  <section class="w" style="padding-top:0">
-    <div class="sh"><div><h2>게임 오리파</h2></div><a href="#" data-v="play">더 보기</a></div>
-    <div class="evs" id="gmH"></div>
   </section>
 
   <section class="w" style="padding-top:0">
@@ -1338,9 +1339,18 @@ const ART={
  grd:()=>[['#c98350',12,66],['url(#gS)',40,50],['url(#gG)',68,34],['url(#gD)',98,18]].map((a,i)=>`<g transform="rotate(8 ${a[1]+32} ${a[2]+45})"><rect x="${a[1]+3}" y="${a[2]+4}" width="66" height="92" rx="8" opacity=".5"/><rect x="${a[1]}" y="${a[2]}" width="66" height="92" rx="8" fill="${a[0]}"/><rect x="${a[1]+5}" y="${a[2]+5}" width="56" height="82" rx="5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.500"/>${i<3?'':`<path d="M${a[1]+15} ${a[2]+58}l-3-25 12 10 9-16 9 16 12-10-3 25z" fill="#fff"/>`}</g>`).join('')
 };
 // 화면, 이동할 자리, 작은 글, 제목, 큰 혜택, 버튼, 그림
+// 옆으로 천천히 흐르기: 마우스를 올리거나 손으로 넘기는 동안 멈춤
+function flow(b){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const n=b.children.length;[...b.children].forEach(a=>{const c=a.cloneNode(true);c.tabIndex=-1;c.setAttribute('aria-hidden','true');b.append(c)});
+ let x=0,last=0,hold=0,over=0;const rest=()=>hold=performance.now()+1500;
+ b.onmouseenter=()=>over=1;b.onmouseleave=()=>over=0;
+ for(const k of ['touchstart','touchmove','touchend','wheel','focusin'])b.addEventListener(k,rest,{passive:true});
+ const step=t=>{const d=Math.min(t-last,50);last=t;const L=b.children[n].offsetLeft-b.children[0].offsetLeft;
+  if(L>0){if(over||t<hold||b.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))x=b.scrollLeft;else{x+=d*.03;if(x>=L)x-=L;b.scrollLeft=x}}
+  requestAnimationFrame(step)};requestAnimationFrame(step)}
 const EV=[['play','','가입하면','게임 오리파','무료 3번','해 보러 가기','play'],['v1','','초대 코드 50명만','전부 PSA10','초대 전용','구경하기','vip'],['nightly','','<span class="evT"></span>','밤 10시 추첨 · 10명','1,000원 쿠폰','무료로 참여','night'],['benefit','bWin','12월 31일까지','겨울 쿠폰 이벤트','최대 7,500원','쿠폰 보기','win'],['benefit','bFree','1등은 실물 카드','오늘의 오리파','매일 0원','무료로 뽑기','free'],['benefit','bAtt','30일 연속이면','출석체크','최대 5,000원','출석하기','att'],['benefit','bInv','친구가 1만원 이상 사면','친구 초대','둘 다 1,000원','초대하기','inv'],['reviews','','받은 카드 자랑하면','후기 이벤트','1,000원 쿠폰','후기 보기','rev'],['my','steps','라이브 구매도 합산','회원 등급','월 최대 5만원','내 등급 보기','grd']];
 const evb=e=>`<a href="#" class="ev e-${e[6]}" ${byId(e[0])?`data-det="${e[0]}"`:`data-v="${e[0]}" data-at="${e[1]}"`}><small>${e[2]}</small><b>${e[3]}</b><strong>${e[4]}</strong><u>${e[5]}</u><svg class="art" viewBox="0 0 176 176" aria-hidden="true">${ART[e[6]]()}</svg></a>`;
-$('#evH').innerHTML=$('#evL').innerHTML=EV.map(evb).join('');$('#evN').textContent=`진행 중 ${EV.length}개`;
+$('#evH').innerHTML=$('#evL').innerHTML=EV.map(evb).join('');flow($('#evH'));$('#evN').textContent=`진행 중 ${EV.length}개`;
 $('#lvList').innerHTML=['라이브 중 사이트 전용 오리파 오픈, 1등은 방송에서 개봉','라이브에서 산 금액도 회원 등급에 합산','라이브 시청 미션으로 무료 뽑기권 지급','사이트 당첨 카드는 다음 라이브에서 공개'].map(t=>`<li>${ic.chk}<span>${t}</span></li>`).join('');
 
 let cur='o1';
